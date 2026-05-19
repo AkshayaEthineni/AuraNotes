@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraNotes ✨</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <section id="landing" class="screen landing-screen">
+      <div class="landing-inner">
+        <div class="landing-copy">
+          <div class="landing-brand">
+            <div class="logo-mark">AuraNotes</div>
+            <div class="logo-sub">A cozy workspace for notes, reminders, and creative planning.</div>
+          </div>
+          <p class="landing-tag">A calm, premium productivity space built for quiet focus and warm creativity.</p>
+          <div class="landing-actions">
+            <button id="getStartedBtn" class="button button-primary">Get Started</button>
+            <button id="demoBtn" class="button button-secondary">Try Demo</button>
+          </div>
+          <p class="landing-moto">“A thoughtful page for every idea, task, and project.”</p>
+        </div>
+
+        <div class="landing-visual">
+          <div class="note-group">
+            <div class="sticky-note note-large">
+              <div class="tape"></div>
+              <h2>Morning review</h2>
+              <p>Plan your top task before the day begins.</p>
+            </div>
+            <div class="notebook-visual">
+              <div class="notebook-preview">
+                <div class="notebook-content">
+                  <h3>Notebook</h3>
+                  <p>Ruled page preview — open for notes.</p>
+                </div>
+              </div>
+            </div>
+            <div class="floating-doodle leaf">🍃</div>
+            <div class="floating-doodle flower">🌼</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="screen dashboard-screen hidden">
+      <div class="dashboard-layout">
+        <aside class="sidebar">
+          <div class="sidebar-brand">
+            <div class="mini-logo">AuraNotes</div>
+            <p class="sidebar-text">Your saved workspace lives here. Search, quick templates, and recent content in one calm panel.</p>
+          </div>
+
+          <div class="sidebar-block sidebar-search">
+            <label for="searchInput">Search saved items</label>
+            <div class="search-box">
+              <span>🔎</span>
+              <input id="searchInput" type="search" placeholder="Search title, category, or content" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="sidebar-block saved-workspace">
+            <div class="block-title">Saved Workspace</div>
+            <div id="savedCards" class="saved-cards" aria-live="polite"></div>
+            <div id="savedEmpty" class="empty-state">No entries yet. Save a task, note, or project to see it here.</div>
+          </div>
+        </aside>
+
+        <main class="workspace-panel">
+          <header class="workspace-header">
+            <div class="greeting-panel">
+              <p class="greeting-eyebrow">Workspace</p>
+              <h1 id="greetingTitle">Welcome back.</h1>
+              <p id="dateLine" class="greeting-date"></p>
+              <p class="quote-text">“Small habits create calm systems.”</p>
+            </div>
+            <div class="tab-actions" role="tablist" aria-label="Workspace modes">
+              <button type="button" class="tab-button active" data-tab="sticky">Tasks ⏰</button>
+              <button type="button" class="tab-button" data-tab="notes">Notes 📓</button>
+              <button type="button" class="tab-button" data-tab="project">Project Board 🎨</button>
+            </div>
+          </header>
+
+          <div id="alarmBanner" class="alarm-banner hidden" role="alert">
+            <div>
+              <strong id="alarmTitle">Reminder due</strong>
+              <p id="alarmMessage">A sticky task is ready to review.</p>
+            </div>
+            <button id="stopAlarmBtn" type="button" class="button button-alarm">Stop alarm</button>
+          </div>
+
+          <section id="tabSticky" class="tab-panel active">
+            <div class="panel-intro">
+              <div>
+                <p class="panel-eyebrow">Task</p>
+                <h2>Add a warm reminder</h2>
+              </div>
+              <p class="panel-note">Write a quick task with a reminder time to keep your day grounded.</p>
+            </div>
+            <form id="stickyForm" class="card-form">
+              <div class="sticky-editor">
+                <div class="sticky-header">
+                  <span class="sticky-title">Task</span>
+                </div>
+                <div class="tape-strip"></div>
+                <div class="sticky-fields">
+                  <label>Task title</label>
+                  <input id="taskTitle" type="text" placeholder="Describe the task" autocomplete="off">
+
+                  <label>Reminder time</label>
+                  <input id="taskTime" type="datetime-local">
+
+                  <label>Task description</label>
+                  <textarea id="taskDescription" placeholder="Add context or next steps" rows="8"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="button button-primary">Save Task</button>
+                <button id="stickyClear" type="button" class="button button-secondary">Clear</button>
+              </div>
+            </form>
+          </section>
+
+          <section id="tabNotes" class="tab-panel hidden">
+            <div class="panel-intro">
+              <div>
+                <p class="panel-eyebrow">Notes</p>
+                <h2>Notebook-style writing</h2>
+              </div>
+              <p class="panel-note">Capture clean, ruled-page notes for study, journaling, or meeting summaries.</p>
+            </div>
+            <form id="notesForm" class="notebook-form">
+              <label>Note title</label>
+              <input id="noteTitle" type="text" placeholder="Add a note title" autocomplete="off">
+              <div class="notebook-sheet">
+                <textarea id="noteContent" placeholder="Write your note..." rows="14"></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="button button-primary">Save Notes</button>
+                <button id="notesClear" type="button" class="button button-secondary">Clear</button>
+              </div>
+            </form>
+          </section>
+
+          <section id="tabProject" class="tab-panel hidden">
+            <div class="panel-intro">
+              <div>
+                <p class="panel-eyebrow">Project Board</p>
+                <h2>Creative planning space</h2>
+              </div>
+              <p class="panel-note">Build a lightweight board with tags, ideas, and image inspiration.</p>
+            </div>
+            <form id="projectForm" class="project-form">
+              <div class="project-controls">
+                <div class="field-group">
+                  <label>Project title</label>
+                  <input id="projectTitle" type="text" placeholder="Project name" autocomplete="off">
+                </div>
+                <div class="field-group">
+                  <label>Tags</label>
+                  <div class="tag-input-row">
+                    <input id="projectTagInput" type="text" placeholder="Add a tag and press Enter">
+                    <button id="addTagBtn" type="button" class="button button-secondary small">Add</button>
+                  </div>
+                  <div id="projectTags" class="tag-list"></div>
+                </div>
+                <div class="field-group">
+                  <label>Image inspiration</label>
+                  <input id="projectImage" type="file" accept="image/*">
+                  <div id="imagePreview" class="image-preview hidden"></div>
+                </div>
+              </div>
+
+              <div class="project-board">
+                <div class="board-toolbar">
+                  <div>
+                    <label>Add idea card</label>
+                    <div class="tag-input-row">
+                      <input id="projectIdeaInput" type="text" placeholder="New idea label">
+                      <button id="addIdeaBtn" type="button" class="button button-secondary small">Add</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="projectIdeas" class="ideas-canvas" aria-label="Project idea board"></div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="button button-primary">Save Project</button>
+                <button id="projectClear" type="button" class="button button-secondary">Clear</button>
+              </div>
+            </form>
+          </section>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
